@@ -45,6 +45,28 @@ function addToCart(id) {
   alert("Item added to cart!");
 }
 
+async function loadApiData() {
+  try {
+    const response = await fetch("https://pokeapi.co/api/v2/pokemon/pikachu");
+
+    const data = await response.json();
+
+    const apiContainer = document.getElementById("api-data");
+
+    apiContainer.innerHTML = `
+      <div class="product-card">
+        <img src="${data.sprites.front_default}" alt="${data.name}">
+        <h3>${data.name.toUpperCase()}</h3>
+        <p>Height: ${data.height}</p>
+        <p>Weight: ${data.weight}</p>
+      </div>
+    `;
+
+  } catch (error) {
+    console.error("API Error:", error);
+  }
+}
+
 function updateCartBadge() {
   const cart = JSON.parse(localStorage.getItem("cart")) || [];
   const cartLink = document.getElementById("cart-link");
@@ -63,5 +85,6 @@ function updateCartBadge() {
 document.addEventListener("DOMContentLoaded", () => {
   renderProducts();
   updateCartBadge();
+  loadApiData();
 });
 

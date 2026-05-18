@@ -240,3 +240,8 @@ footer {
   font-weight: 600;
   position: relative;
 }
+
+.api-section {
+  padding: 3rem 2rem;
+  text-align: center;
+}
