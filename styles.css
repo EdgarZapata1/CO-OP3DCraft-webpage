@@ -245,3 +245,8 @@ footer {
   padding: 3rem 2rem;
   text-align: center;
 }
+
+#form-message {
+  margin-top: 1rem;
+  font-weight: bold;
+}
